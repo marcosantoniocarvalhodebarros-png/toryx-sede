@@ -1,6 +1,10 @@
 ﻿name: Sede Toryx Labs 24h
 
 on:
+  push:
+    paths-ignore:
+      - 'DIARIO_DA_SEDE.md'
+      - 'README.md'
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -21,7 +25,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Executar turno (Gerente + CTO + Supervisor)
+      - name: Executar turno imediato (Gerente + CTO + Supervisor)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
@@ -32,5 +36,5 @@ jobs:
           git config user.name "Supervisor Toryx Labs"
           git config user.email "supervisor@toryx.com"
           git add DIARIO_DA_SEDE.md README.md
-          git commit -m "Boletim ao vivo do Supervisor" || exit 0
+          git commit -m "Boletim instantaneo do Supervisor" || exit 0
           git push

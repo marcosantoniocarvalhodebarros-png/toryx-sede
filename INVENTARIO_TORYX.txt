@@ -1,0 +1,26 @@
+﻿=== INVENTARIO OFICIAL DA TORYX LABS ===
+Pastas Ativas Autorizadas:
+- C:\Users\ASUS\Desktop\toryx-browser
+- C:\Users\ASUS\Desktop\toryx-ai
+- C:\Users\ASUS\Desktop\toryx-site
+Pastas Descontinuadas (PROIBIDO MEXER):
+- C:\Users\ASUS\Desktop\site-toryx
+- C:\Users\ASUS\Desktop\Toryx-gamer
+Arquivos de Controle Autorizados:
+- C:\Users\ASUS\Desktop\AGENTS.md
+- C:\Users\ASUS\Desktop\SUPERVISOR.md
+- C:\Users\ASUS\Desktop\VISAO_CEO.md
+- C:\Users\ASUS\Desktop\INVENTARIO_TORYX.txt
+- C:\Users\ASUS\Desktop\DIARIO_DA_SEDE.md
+- C:\Users\ASUS\Desktop\motor-sede.ps1
+- C:\Users\ASUS\Desktop\vigia-sede.ps1
+- C:\Users\ASUS\Desktop\cto-auto.ps1
+- C:\Users\ASUS\SENIOR_RESGATE.md
+
+Especialistas por Arquivo (Contratados):
+- C:\Users\ASUS\Desktop\toryx-browser\ESPECIALISTA_GERAR_MJS.md
+- C:\Users\ASUS\Desktop\toryx-browser\ESPECIALISTA_MAIN_JS.md
+- C:\Users\ASUS\Desktop\toryx-browser\ESPECIALISTA_PACKAGE_BROWSER.md
+- C:\Users\ASUS\Desktop\toryx-ai\ESPECIALISTA_MONTAR_JS.md
+- C:\Users\ASUS\Desktop\toryx-ai\ESPECIALISTA_SERVER_API.md
+- C:\Users\ASUS\Desktop\toryx-site\ESPECIALISTA_SITE_HTML.md

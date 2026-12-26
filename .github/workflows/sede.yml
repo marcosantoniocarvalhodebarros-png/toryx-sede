@@ -1,0 +1,35 @@
+﻿name: Sede Toryx Labs 24h
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  turno-sede:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar arquivos da Sede
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Executar turno (Gerente + CTO + Supervisor)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node sede-nuvem.mjs
+
+      - name: Salvar novo Boletim no Diario da Sede
+        run: |
+          git config user.name "Supervisor Toryx Labs"
+          git config user.email "supervisor@toryx.com"
+          git add DIARIO_DA_SEDE.md
+          git commit -m "Boletim automatico da Sede 24h" || exit 0
+          git push

@@ -2,7 +2,7 @@
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,3 +33,4 @@ jobs:
           git add DIARIO_DA_SEDE.md
           git commit -m "Boletim automatico da Sede 24h" || exit 0
           git push
+

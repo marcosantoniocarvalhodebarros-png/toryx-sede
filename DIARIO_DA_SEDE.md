@@ -61,3 +61,9 @@ Com base na leitura de VISAO_CEO.md e SUPERVISOR.md, e na verificação rápida 
 - Confirmação de que nenhuma lógica principal foi alterada sem aprovação do CEO
 - Testes de build `node gerar.mjs` e `node montar.js` preparados para execução ao final do turno
 Relatório pronto para registro no DIARIO_DA_SEDE.md.
+
+---
+### Boletim da Sede - 26/12/2026, 19:43:38
+
+Relatório rápido das verificações neste turno:
+Principais verificações: confirmação de build ger.mjs/montar.js prontos, ausência de alterações em lógica principal, e todos os projetos dentro do "Modo Descanso do CEO" com apenas melhorias leves e segurança em foco. Nenhum arquivo inteiro reescrito e regras de segurança mantidas.

@@ -6,9 +6,7 @@ Projetos Ativos:
 3. Toryx Site (toryx-site): Site oficial para download do Toryx Browser e Toryx IA.
 Regras: Nunca remover funcoes existentes e nunca mexer em site-toryx ou Toryx-gamer.
 
-## 3. Protocolo de Seguranca (Modo Descanso do CEO):
-- Enquanto o CEO estiver descansando, a equipe deve fazer APENAS melhorias leves, seguranca, verificacao de bugs e polimento visual.
-- PROIBIDO reescrever arquivos inteiros ou alterar a logica principal sem que o CEO aprove antes no chat.
-- Sempre testar o build (
-ode gerar.mjs e 
-ode montar.js) antes de encerrar o turno.
+## 3. Autorização CTO
+- Todas as propostas de melhoria ou alteração devem ser submetidas ao CTO Automatico para análise de risco e aprovação técnica.
+- O CTO calcula o risco: se for 100% seguro e alinhado com a visão do CEO, o CTO aprova e a equipe executa; se houver risco de quebrar algo existente, o CTO reprova e registra o motivo.
+- O Supervisor registra o resultado final em português natural no `DIARIO_DA_SEDE.md`.

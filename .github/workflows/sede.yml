@@ -24,14 +24,13 @@ jobs:
       - name: Executar turno (Gerente + CTO + Supervisor)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: node sede-nuvem.mjs
 
-      - name: Salvar novo Boletim no Diario da Sede
+      - name: Atualizar Painel ao Vivo e Diario da Sede
         run: |
           git config user.name "Supervisor Toryx Labs"
           git config user.email "supervisor@toryx.com"
-          git add DIARIO_DA_SEDE.md
-          git commit -m "Boletim automatico da Sede 24h" || exit 0
+          git add DIARIO_DA_SEDE.md README.md
+          git commit -m "Boletim ao vivo do Supervisor" || exit 0
           git push
-
-

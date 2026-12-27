@@ -60,3 +60,6 @@ Nenhum alerta relevante. Nao houve necessidade de acionamento da Forca-Tarefa de
 > **[DEPLOY GITHUB - 27/12/2026, 10:10:35]:** Alteracoes de **toryx-site** enviadas automaticamente para o GitHub!
 
 > **[RH NUVEM - 27/12/2026, 10:10:36]:** Predio Local atingiu o limite (30/30)! O novo funcionario **Especialista em Parcerias & Afiliados** foi alocado direto na **Sede na Nuvem (GitHub)** para manter o PC rapido!
+
+> **[INSPETOR FUNCIONAL -> GERENTE & CTO - 27/12/2026, 10:10:51]:** Foram detectadas **1 falha(s) funcional(is)** usando o site como usuario real! CTO acionando a **Forca-Tarefa de Emergencia Toryx**:
+  - Houve uma lentidao ou travamento ao abrir a tela da Toryx IA durante o teste.

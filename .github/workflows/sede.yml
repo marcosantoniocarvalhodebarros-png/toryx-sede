@@ -5,6 +5,8 @@ on:
     paths-ignore:
       - 'DIARIO_DA_SEDE.md'
       - 'README.md'
+      - 'EQUIPE_TORYX.md'
+      - 'INVENTARIO_TORYX.txt'
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -25,17 +27,18 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Executar turno imediato (Gerente + CTO + Supervisor)
+      - name: Executar Inspetor QA Online + Lideranca + Recrutador + CTO
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: node sede-nuvem.mjs
+        run: |
+          node inspetor-nuvem.mjs
+          node sede-nuvem.mjs
 
-      - name: Atualizar Painel ao Vivo e Diario da Sede
+      - name: Atualizar Painel ao Vivo, Equipe e Diario da Sede
         run: |
           git config user.name "Supervisor Toryx Labs"
           git config user.email "supervisor@toryx.com"
           git add DIARIO_DA_SEDE.md README.md EQUIPE_TORYX.md INVENTARIO_TORYX.txt
-          git commit -m "Boletim instantaneo do Supervisor" || exit 0
+          git commit -m "Turno 24h completo (PC desligado/ligado)" || exit 0
           git push
-

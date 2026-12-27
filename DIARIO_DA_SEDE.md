@@ -58,3 +58,13 @@ O boletim segue a estrutura de 6 tópicos obrigatórios do SUPERVISOR.md, relata
 > **[RH AUTONOMO - 27/12/2026, 09:27:51]:** Contratado **Engenheiro de Seguranca & Anti-Fraude Pix** e alocado em **toryx-ai**!
 
 > **[RH AUTONOMO - 27/12/2026, 09:27:56]:** Contratado **Especialista em SEO & Buscadores** e alocado em **toryx-site**!
+
+> **[INSPETOR FUNCIONAL -> GERENTE & CTO - 27/12/2026, 09:43:54]:** Detectadas **2 falha(s) funcional(is)** usando o site como usuario real! CTO convocando a **Forca-Tarefa de Emergencia Toryx**:
+  
+
+
+
+> **[INSPETOR FUNCIONAL -> GERENTE & CTO - 27/12/2026, 09:46:45]:** Foram detectadas **1 falha(s) funcional(is)** usando o site como usuario real! CTO acionando a **Forca-Tarefa de Emergencia Toryx**:
+  - O botao de Conta/Entrar foi clicado, mas a janela de login nao abriu na tela.
+
+> **[RH NUVEM - 27/12/2026, 09:51:40]:** Predio Local atingiu o limite (30/30)! O novo funcionario **Analista de Dados & Retencao Global** foi alocado direto na **Sede na Nuvem (GitHub)** para manter o PC rapido!

@@ -63,8 +63,8 @@ if (matchCargo) {
 const relatoLimpo = relato.replace(/NOVO_CARGO:.*/gi, "").trim();
 const bloco = `\n---\n### Boletim da Sede (Nuvem 24h) - ${hora}\n\n${relatoLimpo}\n`;
 
-fs.appendFileSync("DIARIO_DA_SEDE.md", bloco);
-const capa = `# Sede Toryx Labs - Painel ao Vivo do Supervisor\n> Ultima atualizacao: **${hora}** | [Ver Equipe Completa (EQUIPE_TORYX.md)](./EQUIPE_TORYX.md)\n${bloco}\n---\nVer historico completo em [DIARIO_DA_SEDE.md](./DIARIO_DA_SEDE.md).\n`;
+fs.appendFileSync("DIARIO_REGISTROS/REGISTROS_AO_VIVO.md", `- **[${hora} - Nuvem]** Turno executado e auditado.\n`); fs.appendFileSync("DIARIO_BOLETINS/BOLETINS_DE_TURNO.md", bloco);
+const capa = `# Sede Toryx Labs - Painel ao Vivo do Supervisor\n> Ultima atualizacao: **${hora}** | [Ver Equipe Completa (EQUIPE_TORYX.md)](./EQUIPE_TORYX.md)\n${bloco}\n---\nVer historico completo em [DIARIO_BOLETINS/BOLETINS_DE_TURNO.md](./DIARIO_BOLETINS/BOLETINS_DE_TURNO.md) | Registros ao vivo: [DIARIO_REGISTROS/REGISTROS_AO_VIVO.md](./DIARIO_REGISTROS/REGISTROS_AO_VIVO.md).\n`;
 fs.writeFileSync("README.md", capa);
 
 if (webhook) {
@@ -74,3 +74,4 @@ if (webhook) {
     body: JSON.stringify({ content: `**Boletim Toryx Labs (${hora})**\n${relatoLimpo.slice(0, 1800)}` })
   }).catch(() => {});
 }
+

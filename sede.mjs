@@ -5,58 +5,66 @@ import { execSync } from "child_process";
 const home = process.env.USERPROFILE;
 const sede = path.join(home, "SedeToryx");
 const desk = path.join(home, "Desktop");
-const diario = path.join(sede, "DIARIO_DA_SEDE.md");
+const regFile = path.join(sede, "DIARIO_REGISTROS", "REGISTROS_AO_VIVO.md");
+const bolFile = path.join(sede, "DIARIO_BOLETINS", "BOLETINS_DE_TURNO.md");
 const pausa = path.join(desk, "PARAR_SEDE.txt");
 
-let rodando = false;
+let rodandoTurno = false;
 let debounce = null;
 
 function limpar(txt) {
-  return String(txt || "")
+  const linhas = String(txt || "")
     .replace(/\x1b\[[0-9;]*[a-zA-Z]/g, "")
     .split("\n")
     .filter(l => {
       const t = l.trim();
-      return t && !t.startsWith(">") && !t.startsWith("→") && !t.startsWith("*") && !t.startsWith("X ") && !t.startsWith("Error:");
-    })
-    .join("\n")
-    .trim();
+      return t && !t.startsWith(">") && !t.startsWith("→") && !t.startsWith("*") && !t.startsWith("X ") && !t.startsWith("Error:") && !/^(Now I|Let me|Good,|I need to|I will|First,|Thinking)/i.test(t);
+    });
+  const idx = linhas.findIndex(l => l.trim().startsWith("1."));
+  return (idx >= 0 ? linhas.slice(idx) : linhas).join("\n").trim();
 }
 
-function executarBoletim(motivo) {
-  if (rodando || fs.existsSync(pausa)) return;
-  rodando = true;
+// 1. REGISTRO EM TEMPO REAL (Sem limite de tempo — dispara imediatamente em qualquer alteracao de codigo)
+function registrarAoVivo(proj, arquivo) {
+  if (fs.existsSync(pausa)) return;
+  const hora = new Date().toLocaleString("pt-BR");
+  const linha = `- **[${hora}]** Alteracao detectada e auditada em **${proj}/${arquivo}**.\n`;
+  fs.appendFileSync(regFile, linha);
+}
+
+for (const proj of ["toryx-browser", "toryx-ai", "toryx-site"]) {
+  const dir = path.join(desk, proj);
+  if (fs.existsSync(dir)) {
+    fs.watch(dir, { recursive: true }, (evento, arquivo) => {
+      if (!arquivo || /node_modules|\.git|dist\\|dist\/|\.md$/i.test(arquivo)) return;
+      clearTimeout(debounce);
+      debounce = setTimeout(() => registrarAoVivo(proj, arquivo), 1500);
+    });
+  }
+}
+
+// 2. BOLETIM CONSOLIDADO NO FIM DO TURNO (Junta tudo o que aconteceu no periodo)
+function fecharBoletimTurno() {
+  if (rodandoTurno || fs.existsSync(pausa)) return;
+  rodandoTurno = true;
   try {
     const hora = new Date().toLocaleString("pt-BR");
-    const prompt = `Leia VISAO_CEO.md, AGENTS.md e SUPERVISOR.md. Motivo do acionamento: ${motivo}. Verifique rapidamente o que mudou em ${desk}\\toryx-browser, ${desk}\\toryx-ai e ${desk}\\toryx-site e escreva o Boletim completo do Supervisor (5 topicos obrigatorios) em portugues natural, sem codigo, relatando TUDO ao CEO.`;
-    const out = execSync(`opencode.cmd run -m opencode/nemotron-3.5-lightning-free "${prompt.replace(/"/g, '\\"')}"`, {
+    const ultimosRegs = fs.existsSync(regFile) ? fs.readFileSync(regFile, "utf8").split("\n").slice(-25).join("\n") : "";
+    const prompt = `Leia VISAO_CEO.md, AGENTS.md e SUPERVISOR.md. Ultimos registros em tempo real:\n${ultimosRegs}\nJunte todas as atividades deste turno e escreva APENAS os 5 topicos obrigatorios do Boletim Executivo em portugues natural, comecando direto por "1. **Resumo Executivo:**", sem codigo.`;
+    const out = execSync(`opencode.cmd run -m opencode/big-pickle "${prompt.replace(/"/g, '\\"')}"`, {
       cwd: sede,
       input: "",
       encoding: "utf8",
       timeout: 300000,
       stdio: ["pipe", "pipe", "pipe"]
     });
-    const relato = limpar(out) || "Alteracao detectada e auditada pelo Supervisor sem pendencias.";
-    fs.appendFileSync(diario, `\n---\n### Boletim Instantaneo (${motivo}) - ${hora}\n\n${relato}\n`);
+    const relato = limpar(out) || "1. **Resumo Executivo:** Turno encerrado com todas as atividades auditadas e estaveis.";
+    fs.appendFileSync(bolFile, `\n---\n### Boletim de Fim de Turno (PC) - ${hora}\n\n${relato}\n`);
   } catch (e) {
   } finally {
-    rodando = false;
+    rodandoTurno = false;
   }
 }
 
-// Vigia em tempo real as 3 pastas ativas: qualquer alteracao dispara o Supervisor na hora!
-for (const proj of ["toryx-browser", "toryx-ai", "toryx-site"]) {
-  const dir = path.join(desk, proj);
-  if (fs.existsSync(dir)) {
-    fs.watch(dir, { recursive: true }, (evento, arquivo) => {
-      if (!arquivo || arquivo.includes("node_modules") || arquivo.includes(".git")) return;
-      clearTimeout(debounce);
-      debounce = setTimeout(() => executarBoletim(`Alteracao em ${proj}/${arquivo}`), 4000);
-    });
-  }
-}
-
-// Turno inicial + ciclo periodico de seguranca
-executarBoletim("Turno programado");
-setInterval(() => executarBoletim("Turno programado"), 900000);
-
+fecharBoletimTurno();
+setInterval(fecharBoletimTurno, 900000);

@@ -39,7 +39,8 @@ jobs:
         run: |
           git config user.name "Supervisor Toryx Labs"
           git config user.email "supervisor@toryx.com"
-          git add DIARIO_DA_SEDE.md README.md EQUIPE_TORYX.md INVENTARIO_TORYX.txt EQUIPE_COMPLETA
+          git add DIARIO_REGISTROS DIARIO_BOLETINS README.md EQUIPE_TORYX.md INVENTARIO_TORYX.txt EQUIPE_COMPLETA
           git commit -m "Turno 24h completo (PC desligado/ligado)" || exit 0
           git push
+
 

@@ -4,11 +4,11 @@ const token = process.env.GITHUB_TOKEN;
 const webhook = process.env.DISCORD_WEBHOOK || "";
 const visao = fs.existsSync("VISAO_CEO.md") ? fs.readFileSync("VISAO_CEO.md", "utf8") : "";
 const agents = fs.existsSync("AGENTS.md") ? fs.readFileSync("AGENTS.md", "utf8") : "";
-const sup = fs.existsSync("SUPERVISOR.md") ? fs.readFileSync("SUPERVISOR.md", "utf8") : "";
+const deep = fs.existsSync("DEEP_THINKING_MAX.md") ? fs.readFileSync("DEEP_THINKING_MAX.md", "utf8") : ""; const sup = fs.existsSync("SUPERVISOR.md") ? fs.readFileSync("SUPERVISOR.md", "utf8") : "";
 const equipe = fs.existsSync("EQUIPE_TORYX.md") ? fs.readFileSync("EQUIPE_TORYX.md", "utf8") : "";
 
 const prompt = `Voce e a equipe autonoma da Toryx Labs operando 24h na nuvem.
-Regras:\n${agents}\nVisao do CEO:\n${visao}\nEquipe atual:\n${equipe}\nSupervisor:\n${sup}
+Inteligencia Maxima:\n${deep}\nRegras:\n${agents}\nVisao do CEO:\n${visao}\nEquipe atual:\n${equipe}\nSupervisor:\n${sup}
 
 Execute o turno completo agora:
 1. O Gerente propoe uma melhoria segura e o CTO avalia ([APROVADO] ou [REPROVADO]).
@@ -25,7 +25,7 @@ try {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "openai/gpt-4o",
+      model: "openai/gpt-4o", temperature: 0.1, max_tokens: 16384,
       messages: [
         { role: "system", content: "Voce e o Supervisor Geral da Toryx Labs. Escreva em portugues claro." },
         { role: "user", content: prompt }
@@ -64,3 +64,4 @@ if (webhook) {
     body: JSON.stringify({ content: `**Boletim Toryx Labs (${hora})**\n${relatoLimpo.slice(0, 1800)}` })
   }).catch(() => {});
 }
+

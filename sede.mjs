@@ -59,3 +59,4 @@ for (const proj of ["toryx-browser", "toryx-ai", "toryx-site"]) {
 // Turno inicial + ciclo periodico de seguranca
 executarBoletim("Turno programado");
 setInterval(() => executarBoletim("Turno programado"), 900000);
+

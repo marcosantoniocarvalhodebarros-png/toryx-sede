@@ -1,53 +1,65 @@
 ﻿import fs from "fs";
 import path from "path";
+import { execSync } from "child_process";
 
 const home = process.env.USERPROFILE;
 const sede = path.join(home, "SedeToryx");
 const desk = path.join(home, "Desktop");
 const diario = path.join(sede, "DIARIO_DA_SEDE.md");
+const equipeMd = path.join(sede, "EQUIPE_TORYX.md");
 const pausa = path.join(desk, "PARAR_SEDE.txt");
 const historicoVagas = path.join(sede, "vagas_sugeridas.json");
 
-const bancoTalentos = [
-  { cargo: "Engenheiro de Releases & Instaladores Windows", pasta: "toryx-browser", arquivo: "ESPECIALISTA_RELEASES.md", missao: "Garantir que o instalador .exe e o auto-update silencioso do Toryx Browser funcionem sem falhas." },
-  { cargo: "Especialista em Suporte & Onboarding de Usuarios", pasta: "toryx-site", arquivo: "ESPECIALISTA_ONBOARDING.md", missao: "Criar guias rapidos e dicas interativas para novos usuarios da Toryx Labs." },
-  { cargo: "Engenheiro de Integracao Mobile & APK Android", pasta: "toryx-ai", arquivo: "ESPECIALISTA_ANDROID_APK.md", missao: "Otimizar o aplicativo Android Toryx IA (.apk) para celulares mais fracos e rapidos." },
-  { cargo: "Analista de Retencao & Gamificacao", pasta: "toryx-ai", arquivo: "ESPECIALISTA_RETENCAO.md", missao: "Criar conquistas, temas visuais e recursos que facam os usuarios usarem a Toryx IA todos os dias." }
+const LIMITE_PREDIO_LOCAL = 30;
+
+function contarLocais() {
+  let total = 18; // Lideranca + 10 Seniores + Motores base
+  for (const p of ["toryx-browser", "toryx-ai", "toryx-site"]) {
+    const dir = path.join(desk, p);
+    if (fs.existsSync(dir)) {
+      total += fs.readdirSync(dir).filter(f => f.endsWith(".md") && f !== "README.md").length;
+    }
+  }
+  return total;
+}
+
+const novosTalentos = [
+  { cargo: "Analista de Dados & Retencao Global", pasta: "toryx-ai", arquivo: "ANALISTA_DADOS_GLOBAL.md", missao: "Analisar uso diario e aumentar a retencao dos usuarios na Toryx IA." },
+  { cargo: "Especialista em Parcerias & Afiliados", pasta: "toryx-site", arquivo: "ESPECIALISTA_PARCERIAS.md", missao: "Criar estrategias de divulgacao e parcerias para escalar os lucros da Toryx Labs." },
+  { cargo: "Engenheiro de Otimizacao de Memoria RAM", pasta: "toryx-browser", arquivo: "ESPECIALISTA_MEMORIA_BROWSER.md", missao: "Deixar o Toryx Browser super leve mesmo com varias abas abertas." }
 ];
 
-function contratarAutonomo() {
+function contratarComLotacao() {
   if (fs.existsSync(pausa)) return;
   let jaContratados = [];
   if (fs.existsSync(historicoVagas)) {
     try { jaContratados = JSON.parse(fs.readFileSync(historicoVagas, "utf8")); } catch (e) {}
   }
 
-  const novo = bancoTalentos.find(c => !jaContratados.includes(c.cargo));
+  const novo = novosTalentos.find(c => !jaContratados.includes(c.cargo));
   if (!novo) return;
 
   jaContratados.push(novo.cargo);
   fs.writeFileSync(historicoVagas, JSON.stringify(jaContratados, null, 2));
 
-  const destinoDir = path.join(desk, novo.pasta);
-  if (fs.existsSync(destinoDir)) {
-    const manualComRegras = `# ${novo.cargo} - Toryx Labs
-Missao: ${novo.missao}
-Status: Contratado autonomamente pelo Recrutador da Toryx Labs.
+  const qtdLocal = contarLocais();
+  const hora = new Date().toLocaleString("pt-BR");
 
-## Regras Obrigatorias da Empresa:
-1. Manter a identidade visual roxa (#9f7aea / #805ad5) e nunca apagar funcoes existentes.
-2. Respeitar os e-mails Fundador VIP (inaciocarvalhodebarros@gmail.com e marcosantoniocarvalhodebarros@gmail.com).
-3. Proibido ler ou alterar as pastas descontinuadas (site-toryx e Toryx-gamer).
-4. Sempre validar a sintaxe antes de finalizar.
-`;
-    fs.writeFileSync(path.join(destinoDir, novo.arquivo), manualComRegras, "utf8");
-    fs.appendFileSync(path.join(sede, "INVENTARIO_TORYX.txt"), `\n- ${novo.cargo}: ${path.join(destinoDir, novo.arquivo)}`);
-    const hora = new Date().toLocaleString("pt-BR");
-    fs.appendFileSync(diario, `\n> **[RH AUTONOMO - ${hora}]:** O Recrutador contratou **${novo.cargo}**, aplicou todas as regras da empresa e alocou no setor **${novo.pasta}**!\n`);
+  if (qtdLocal < LIMITE_PREDIO_LOCAL) {
+    // Ainda ha vaga no Predio Local (PC)
+    const dest = path.join(desk, novo.pasta, novo.arquivo);
+    fs.writeFileSync(dest, `# ${novo.cargo} - Toryx Labs\nLotacao: Predio Local (${qtdLocal + 1}/${LIMITE_PREDIO_LOCAL})\nMissao: ${novo.missao}\n`);
+    fs.appendFileSync(equipeMd, `\n- **${novo.cargo}** *(Predio Local - Setor: \`${novo.pasta}\`)*`);
+    fs.appendFileSync(diario, `\n> **[RH - ${hora}]:** Contratado **${novo.cargo}** no **Predio Local** (${qtdLocal + 1}/${LIMITE_PREDIO_LOCAL} vagas ocupadas).\n`);
+  } else {
+    // Predio Local lotado (30/30)! Envia automaticamente para a Sede na Nuvem para nao pesar no PC!
+    fs.appendFileSync(equipeMd, `\n- **${novo.cargo}** *(Sede na Nuvem 24h - Setor: \`${novo.pasta}\`)*`);
+    fs.appendFileSync(diario, `\n> **[RH NUVEM - ${hora}]:** Predio Local atingiu o limite (${LIMITE_PREDIO_LOCAL}/${LIMITE_PREDIO_LOCAL})! O novo funcionario **${novo.cargo}** foi alocado direto na **Sede na Nuvem (GitHub)** para manter o PC rapido!\n`);
+    try {
+      execSync("git add EQUIPE_TORYX.md DIARIO_DA_SEDE.md vagas_sugeridas.json && git commit -m \"Aloca novo funcionario na Nuvem (Predio Local cheio)\" && git push origin main", { cwd: sede, stdio: "ignore" });
+    } catch (e) {}
   }
 }
 
-contratarAutonomo();
-setInterval(contratarAutonomo, 3600000);
-
-
+contratarComLotacao();
+setInterval(contratarComLotacao, 1800000);

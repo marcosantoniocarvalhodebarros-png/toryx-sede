@@ -68,3 +68,6 @@ O boletim segue a estrutura de 6 tópicos obrigatórios do SUPERVISOR.md, relata
   - O botao de Conta/Entrar foi clicado, mas a janela de login nao abriu na tela.
 
 > **[RH NUVEM - 27/12/2026, 09:51:40]:** Predio Local atingiu o limite (30/30)! O novo funcionario **Analista de Dados & Retencao Global** foi alocado direto na **Sede na Nuvem (GitHub)** para manter o PC rapido!
+
+> **[INSPETOR FUNCIONAL -> GERENTE & CTO - 27/12/2026, 09:56:47]:** Foram detectadas **1 falha(s) funcional(is)** usando o site como usuario real! CTO acionando a **Forca-Tarefa de Emergencia Toryx**:
+  - O botao de Conta/Entrar foi clicado, mas a janela de login nao abriu na tela.

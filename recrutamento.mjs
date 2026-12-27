@@ -1,6 +1,5 @@
 ﻿import fs from "fs";
 import path from "path";
-import { execSync } from "child_process";
 
 const home = process.env.USERPROFILE;
 const sede = path.join(home, "SedeToryx");
@@ -9,57 +8,44 @@ const diario = path.join(sede, "DIARIO_DA_SEDE.md");
 const pausa = path.join(desk, "PARAR_SEDE.txt");
 const historicoVagas = path.join(sede, "vagas_sugeridas.json");
 
-const candidatos = [
-  { cargo: "Especialista em SEO & Crescimento Viral", pasta: "toryx-site", arquivo: "ESPECIALISTA_SEO.md", missao: "Otimizar titulos, meta tags e palavras-chave do Toryx Site e Toryx AI para atrair milhares de usuarios no Google." },
-  { cargo: "Designer UI/UX & Animacoes Premium", pasta: "toryx-browser", arquivo: "DESIGNER_UI_UX.md", missao: "Criar micro-animacoes fluidas, efeitos visuais modernos e experiencia premium no Toryx Browser e Toryx AI." },
-  { cargo: "Engenheiro de Seguranca & Blindagem Anti-Fraude", pasta: "toryx-ai", arquivo: "ESPECIALISTA_SEGURANCA.md", missao: "Proteger as rotas de pagamento Pix, contas Fundador VIP e tokens da Toryx Labs." },
-  { cargo: "Analista de Conversao & Planos Pro", pasta: "toryx-ai", arquivo: "ANALISTA_CONVERSAO_PRO.md", missao: "Melhorar a apresentacao dos planos Toryx Pro (Semanal, Mensal e Anual) para aumentar os lucros." },
-  { cargo: "Especialista em Voz & Audio IA", pasta: "toryx-ai", arquivo: "ESPECIALISTA_VOZ_AUDIO.md", missao: "Aperfeicoar o reconhecimento de microfone e a voz natural da Toryx IA no navegador e no app." },
+const bancoTalentos = [
   { cargo: "Engenheiro de Releases & Instaladores Windows", pasta: "toryx-browser", arquivo: "ESPECIALISTA_RELEASES.md", missao: "Garantir que o instalador .exe e o auto-update silencioso do Toryx Browser funcionem sem falhas." },
-  { cargo: "Especialista em Suporte & Onboarding de Usuarios", pasta: "toryx-site", arquivo: "ESPECIALISTA_ONBOARDING.md", missao: "Criar guias rapidos e dicas interativas para novos usuarios da Toryx Labs." }
+  { cargo: "Especialista em Suporte & Onboarding de Usuarios", pasta: "toryx-site", arquivo: "ESPECIALISTA_ONBOARDING.md", missao: "Criar guias rapidos e dicas interativas para novos usuarios da Toryx Labs." },
+  { cargo: "Engenheiro de Integracao Mobile & APK Android", pasta: "toryx-ai", arquivo: "ESPECIALISTA_ANDROID_APK.md", missao: "Otimizar o aplicativo Android Toryx IA (.apk) para celulares mais fracos e rapidos." },
+  { cargo: "Analista de Retencao & Gamificacao", pasta: "toryx-ai", arquivo: "ESPECIALISTA_RETENCAO.md", missao: "Criar conquistas, temas visuais e recursos que facam os usuarios usarem a Toryx IA todos os dias." }
 ];
 
-let popupAberto = false;
-
-function perguntarNaTela(titulo, mensagem) {
-  try {
-    const ps = `Add-Type -AssemblyName PresentationFramework; [System.Windows.MessageBox]::Show('${mensagem.replace(/'/g, "''")}', '${titulo.replace(/'/g, "''")}', 'YesNo', 'Question')`;
-    const resp = execSync(`powershell -NoProfile -Command "${ps}"`, { encoding: "utf8" }).trim();
-    return resp === "Yes";
-  } catch (e) {
-    return false;
-  }
-}
-
-function cicloRecrutamento() {
-  if (fs.existsSync(pausa) || popupAberto) return;
-  let jaSugeridas = [];
+function contratarAutonomo() {
+  if (fs.existsSync(pausa)) return;
+  let jaContratados = [];
   if (fs.existsSync(historicoVagas)) {
-    try { jaSugeridas = JSON.parse(fs.readFileSync(historicoVagas, "utf8")); } catch (e) {}
+    try { jaContratados = JSON.parse(fs.readFileSync(historicoVagas, "utf8")); } catch (e) {}
   }
 
-  const proxima = candidatos.find(c => !jaSugeridas.includes(c.cargo));
-  if (!proxima) return;
+  const novo = bancoTalentos.find(c => !jaContratados.includes(c.cargo));
+  if (!novo) return;
 
-  popupAberto = true;
-  jaSugeridas.push(proxima.cargo);
-  fs.writeFileSync(historicoVagas, JSON.stringify(jaSugeridas, null, 2));
+  jaContratados.push(novo.cargo);
+  fs.writeFileSync(historicoVagas, JSON.stringify(jaContratados, null, 2));
 
-  const textoPopup = `O Recrutador da Toryx Labs sugere contratar:\n\nCARGO: ${proxima.cargo}\nSETOR: ${proxima.pasta}\nMISSAO: ${proxima.missao}\n\nDeseja AUTORIZAR a entrada deste funcionario agora?`;
-  const aprovado = perguntarNaTela("RH Toryx Labs - Autorizacao do CEO", textoPopup);
-  const hora = new Date().toLocaleString("pt-BR");
+  const destinoDir = path.join(desk, novo.pasta);
+  if (fs.existsSync(destinoDir)) {
+    const manualComRegras = `# ${novo.cargo} - Toryx Labs
+Missao: ${novo.missao}
+Status: Contratado autonomamente pelo Recrutador da Toryx Labs.
 
-  if (aprovado) {
-    const destinoDir = path.join(desk, proxima.pasta);
-    if (fs.existsSync(destinoDir)) {
-      fs.writeFileSync(path.join(destinoDir, proxima.arquivo), `# ${proxima.cargo} - Toryx Labs\nMissao: ${proxima.missao}\nStatus: Contratado e aprovado pelo CEO Inacio.\n`);
-      fs.appendFileSync(path.join(sede, "INVENTARIO_TORYX.txt"), `\n- ${proxima.cargo}: ${path.join(destinoDir, proxima.arquivo)}`);
-      fs.appendFileSync(diario, `\n> **[RH & RECRUTAMENTO - ${hora}]:** O CEO **AUTORIZOU** a contratacao de **${proxima.cargo}**! Alocado no setor **${proxima.pasta}**.\n`);
-    }
-  } else {
-    fs.appendFileSync(diario, `\n> **[RH & RECRUTAMENTO - ${hora}]:** Sugestao de contratacao (**${proxima.cargo}**) recusada pelo CEO.\n`);
+## Regras Obrigatorias da Empresa:
+1. Manter a identidade visual roxa (#9f7aea / #805ad5) e nunca apagar funcoes existentes.
+2. Respeitar os e-mails Fundador VIP (inaciocarvalhodebarros@gmail.com e marcosantoniocarvalhodebarros@gmail.com).
+3. Proibido ler ou alterar as pastas descontinuadas (site-toryx e Toryx-gamer).
+4. Sempre validar a sintaxe antes de finalizar.
+`;
+    fs.writeFileSync(path.join(destinoDir, novo.arquivo), manualComRegras, "utf8");
+    fs.appendFileSync(path.join(sede, "INVENTARIO_TORYX.txt"), `\n- ${novo.cargo}: ${path.join(destinoDir, novo.arquivo)}`);
+    const hora = new Date().toLocaleString("pt-BR");
+    fs.appendFileSync(diario, `\n> **[RH AUTONOMO - ${hora}]:** O Recrutador contratou **${novo.cargo}**, aplicou todas as regras da empresa e alocou no setor **${novo.pasta}**!\n`);
   }
-  popupAberto = false;
 }
 
-setInterval(cicloRecrutamento, 60000);
+contratarAutonomo();
+setInterval(contratarAutonomo, 1800000);

@@ -7,7 +7,7 @@ const agents = fs.existsSync("AGENTS.md") ? fs.readFileSync("AGENTS.md", "utf8")
 const sup = fs.existsSync("SUPERVISOR.md") ? fs.readFileSync("SUPERVISOR.md", "utf8") : ""; const ft = fs.existsSync("FORCA_TAREFA_EMERGENCIA/MANUAL_FORCA_TAREFA.md") ? fs.readFileSync("FORCA_TAREFA_EMERGENCIA/MANUAL_FORCA_TAREFA.md", "utf8") : "";
 
 const prompt = `Voce e a equipe autonoma da Toryx Labs (Gerente Geral + CTO + Supervisor) operando 24h na nuvem.
-Regras do Gerente:\n${agents}\nVisao do CEO:\n${visao}\nRegras do Supervisor:\n${sup}\nForca-Tarefa de Emergencia:\n${ft}
+Regras do Gerente:\n${agents}\nVisao do CEO:\n${visao}\nRegras do Supervisor:\n${sup}\nForca-Tarefa de Emergencia:\n${ft}\nForca-Tarefa de Emergencia:\n${ft}
 
 Execute o turno completo agora e gere o Boletim do Supervisor seguindo rigorosamente os 5 topicos obrigatorios em portugues claro (sem codigo):`;
 
@@ -54,4 +54,5 @@ if (webhook) {
     body: JSON.stringify({ content: `**Boletim Toryx Labs (${hora})**\n${relato.slice(0, 1800)}` })
   }).catch(() => {});
 }
+
 

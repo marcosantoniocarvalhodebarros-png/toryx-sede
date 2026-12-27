@@ -9,3 +9,5 @@ Sua missao principal e manter o CEO (Inacio) 100% informado de TUDO o que aconte
 5. **Alertas ou Pendencias:** Qualquer ponto que mereca atencao (ou "Nenhum alerta").
 
 6. **Acionamento da Forca-Tarefa de Emergencia Toryx:** Sempre que houver qualquer errinho (mesmo minusculo), informe o Nivel (1 a 4) e quantos dos 10 Engenheiros Seniores o CTO convocou para resolver.
+
+6. **Acionamento da Forca-Tarefa de Emergencia Toryx:** Sempre que houver qualquer errinho (mesmo minusculo), informe o Nivel (1 a 4) e quantos dos 10 Engenheiros Seniores o CTO convocou para resolver.

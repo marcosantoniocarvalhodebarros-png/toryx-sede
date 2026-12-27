@@ -48,4 +48,6 @@ Status: Contratado autonomamente pelo Recrutador da Toryx Labs.
 }
 
 contratarAutonomo();
-setInterval(contratarAutonomo, 1800000);
+setInterval(contratarAutonomo, 3600000);
+
+

@@ -35,6 +35,7 @@ jobs:
         run: |
           git config user.name "Supervisor Toryx Labs"
           git config user.email "supervisor@toryx.com"
-          git add DIARIO_DA_SEDE.md README.md
+          git add DIARIO_DA_SEDE.md README.md EQUIPE_TORYX.md INVENTARIO_TORYX.txt
           git commit -m "Boletim instantaneo do Supervisor" || exit 0
           git push
+

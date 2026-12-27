@@ -30,3 +30,4 @@ Esquadrao SWAT de Resgate (10 Engenheiros Seniores):
 - Base do Esquadrao: C:\Users\ASUS\SedeToryx\ESQUADRAO_SWAT\MANUAL_SWAT.md (Seniores 02 a 10)
 
 - Engenheiro de Integracao Mobile & APK Android: C:\Users\ASUS\Desktop\toryx-ai\ESPECIALISTA_ANDROID_APK.md
+- Analista de Retencao & Gamificacao: C:\Users\ASUS\Desktop\toryx-ai\ESPECIALISTA_RETENCAO.md

@@ -41,3 +41,4 @@ Acompanhe aqui toda a equipe ativa da empresa (atualizado automaticamente pelo R
 - **Especialista em SEO & Buscadores** (Setor: `toryx-site` | Contratado em 27/12/2026, 09:27:56)
 - **Analista de Dados & Retencao Global** *(Sede na Nuvem 24h - Setor: `toryx-ai`)*
 - **Especialista em Parcerias & Afiliados** *(Sede na Nuvem 24h - Setor: `toryx-site`)*
+- **Engenheiro de Otimizacao de Memoria RAM** *(Sede na Nuvem 24h - Setor: `toryx-browser`)*

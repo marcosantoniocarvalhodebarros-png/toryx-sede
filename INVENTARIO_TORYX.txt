@@ -31,3 +31,14 @@ Esquadrao SWAT de Resgate (10 Engenheiros Seniores):
 
 - Engenheiro de Integracao Mobile & APK Android: C:\Users\ASUS\Desktop\toryx-ai\ESPECIALISTA_ANDROID_APK.md
 - Analista de Retencao & Gamificacao: C:\Users\ASUS\Desktop\toryx-ai\ESPECIALISTA_RETENCAO.md
+- [27/12/2026, 09:27:06] Engenheiro de Performance & Cache Offline (toryx-ai)
+- [27/12/2026, 09:27:11] Especialista em Acessibilidade & Responsividade Mobile (toryx-ai)
+- [27/12/2026, 09:27:16] Especialista em Copywriting & Conversao de Planos (toryx-site)
+- [27/12/2026, 09:27:21] Engenheiro de Testes Automatizados (QA Browser) (toryx-browser)
+- [27/12/2026, 09:27:26] Especialista em Notificacoes & Engajamento (toryx-browser)
+- [27/12/2026, 09:27:31] Arquiteto de Prompts & Personalidade IA (toryx-ai)
+- [27/12/2026, 09:27:36] Especialista em Geracao de Imagens (Turbo Coxinha) (toryx-ai)
+- [27/12/2026, 09:27:41] Analista de Metricas & Crescimento Organico (toryx-site)
+- [27/12/2026, 09:27:46] Especialista em Experiencia do Primeiro Acesso (toryx-site)
+- [27/12/2026, 09:27:51] Engenheiro de Seguranca & Anti-Fraude Pix (toryx-ai)
+- [27/12/2026, 09:27:56] Especialista em SEO & Buscadores (toryx-site)
